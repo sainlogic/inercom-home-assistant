@@ -1,0 +1,13 @@
+{
+  "domain": "vessel",
+  "name": "Inercom",
+  "codeowners": ["@vessel-dev"],
+  "config_flow": true,
+  "dependencies": ["auth", "http"],
+  "documentation": "https://gitee.com/vessel/vessel-hacs",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://gitee.com/vessel/vessel-hacs/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

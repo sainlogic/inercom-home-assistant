@@ -1,0 +1,135 @@
+{
+  "config": {
+    "step": {
+      "reauth_confirm": {
+        "title": "Re-authenticate Vessel",
+        "description": "Your Vessel authorization has expired or been revoked. Sign in again to restore device data."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Only one Vessel account can be linked.",
+      "already_configured": "The Vessel account is already linked.",
+      "reauth_successful": "Re-authentication was successful.",
+      "oauth_error": "Received invalid token data.",
+      "oauth_timeout": "Timeout resolving OAuth token.",
+      "oauth_unauthorized": "OAuth authorization error while obtaining access token.",
+      "oauth_failed": "Error while obtaining access token.",
+      "user_rejected_authorize": "Authorization was rejected: {error}",
+      "authorize_url_timeout": "Timeout generating the authorization URL.",
+      "no_url_available": "No URL is available for authorization. See the [documentation]({docs_url}) for more information."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperatureIndoor": {
+        "name": "Indoor temperature"
+      },
+      "temperatureIndoorDewPoint": {
+        "name": "Indoor dew point"
+      },
+      "temperatureOutdoor": {
+        "name": "Outdoor temperature"
+      },
+      "temperatureOutdoorAr": {
+        "name": "Outdoor apparent temperature"
+      },
+      "temperatureOutdoorDewPoint": {
+        "name": "Outdoor dew point"
+      },
+      "temperatureOutdoorFeelsLike": {
+        "name": "Outdoor feels-like temperature"
+      },
+      "temperatureDewPoint": {
+        "name": "Dew point"
+      },
+      "weatherProbeTemperature": {
+        "name": "Weather probe temperature"
+      },
+      "humidityIndoor": {
+        "name": "Indoor humidity"
+      },
+      "humidityOutdoor": {
+        "name": "Outdoor humidity"
+      },
+      "weatherProbeHumidity": {
+        "name": "Weather probe humidity"
+      },
+      "pressureAbsolute": {
+        "name": "Absolute pressure"
+      },
+      "pressureRelative": {
+        "name": "Relative pressure"
+      },
+      "windAverage": {
+        "name": "Wind speed"
+      },
+      "windGust": {
+        "name": "Wind gust"
+      },
+      "windDirect": {
+        "name": "Wind direction"
+      },
+      "rainfallRate": {
+        "name": "Rainfall rate"
+      },
+      "rainfall24h": {
+        "name": "Rainfall (24 h)"
+      },
+      "rainfallWeek": {
+        "name": "Rainfall (this week)"
+      },
+      "rainfallMonth": {
+        "name": "Rainfall (this month)"
+      },
+      "rainfallYear": {
+        "name": "Rainfall (this year)"
+      },
+      "rainfallTotal": {
+        "name": "Rainfall (total)"
+      },
+      "uvIndex": {
+        "name": "UV index"
+      },
+      "sunlight": {
+        "name": "Sunlight"
+      },
+      "pm": {
+        "name": "PM2.5"
+      },
+      "vpd": {
+        "name": "Vapor pressure deficit"
+      },
+      "indoorPower": {
+        "name": "Indoor unit voltage"
+      },
+      "outdoorPower": {
+        "name": "Outdoor unit voltage"
+      },
+      "weatherProbePower": {
+        "name": "Weather probe voltage"
+      },
+      "channel_temperature": {
+        "name": "Channel {channel} temperature"
+      },
+      "channel_power": {
+        "name": "Channel {channel} voltage"
+      }
+    },
+    "binary_sensor": {
+      "connectivity": {
+        "name": "Connectivity"
+      },
+      "rf_connect": {
+        "name": "Outdoor sensor link"
+      },
+      "channel_alarm": {
+        "name": "Channel {channel} alarm"
+      }
+    },
+    "weather": {
+      "weather": {
+        "name": "Weather"
+      }
+    }
+  }
+}

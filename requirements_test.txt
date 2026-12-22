@@ -1,0 +1,2 @@
+# Home Assistant 测试框架（自带 pytest / pytest-asyncio / pytest-aiohttp 等依赖）
+pytest-homeassistant-custom-component

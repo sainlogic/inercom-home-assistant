@@ -1,0 +1,135 @@
+{
+  "config": {
+    "step": {
+      "reauth_confirm": {
+        "title": "重新授权 Vessel",
+        "description": "Vessel 授权已过期或被撤销，请重新登录以恢复设备数据。"
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "仅支持关联一个 Vessel 账号。",
+      "already_configured": "该 Vessel 账号已关联。",
+      "reauth_successful": "重新授权成功。",
+      "oauth_error": "收到的令牌数据无效。",
+      "oauth_timeout": "解析 OAuth 令牌超时。",
+      "oauth_unauthorized": "获取访问令牌时 OAuth 授权失败。",
+      "oauth_failed": "获取访问令牌失败。",
+      "user_rejected_authorize": "授权被拒绝：{error}",
+      "authorize_url_timeout": "生成授权链接超时。",
+      "no_url_available": "当前无法生成授权链接，请查看[文档]({docs_url})。"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperatureIndoor": {
+        "name": "室内温度"
+      },
+      "temperatureIndoorDewPoint": {
+        "name": "室内露点温度"
+      },
+      "temperatureOutdoor": {
+        "name": "室外温度"
+      },
+      "temperatureOutdoorAr": {
+        "name": "室外表观温度"
+      },
+      "temperatureOutdoorDewPoint": {
+        "name": "室外露点温度"
+      },
+      "temperatureOutdoorFeelsLike": {
+        "name": "室外体感温度"
+      },
+      "temperatureDewPoint": {
+        "name": "露点温度"
+      },
+      "weatherProbeTemperature": {
+        "name": "气象探头温度"
+      },
+      "humidityIndoor": {
+        "name": "室内湿度"
+      },
+      "humidityOutdoor": {
+        "name": "室外湿度"
+      },
+      "weatherProbeHumidity": {
+        "name": "气象探头湿度"
+      },
+      "pressureAbsolute": {
+        "name": "绝对气压"
+      },
+      "pressureRelative": {
+        "name": "相对气压"
+      },
+      "windAverage": {
+        "name": "平均风速"
+      },
+      "windGust": {
+        "name": "阵风风速"
+      },
+      "windDirect": {
+        "name": "风向"
+      },
+      "rainfallRate": {
+        "name": "雨强"
+      },
+      "rainfall24h": {
+        "name": "24 小时雨量"
+      },
+      "rainfallWeek": {
+        "name": "本周雨量"
+      },
+      "rainfallMonth": {
+        "name": "本月雨量"
+      },
+      "rainfallYear": {
+        "name": "本年雨量"
+      },
+      "rainfallTotal": {
+        "name": "累计雨量"
+      },
+      "uvIndex": {
+        "name": "紫外线指数"
+      },
+      "sunlight": {
+        "name": "光照强度"
+      },
+      "pm": {
+        "name": "PM2.5 浓度"
+      },
+      "vpd": {
+        "name": "饱和水汽压差"
+      },
+      "indoorPower": {
+        "name": "室内机电压"
+      },
+      "outdoorPower": {
+        "name": "室外机电压"
+      },
+      "weatherProbePower": {
+        "name": "气象探头电压"
+      },
+      "channel_temperature": {
+        "name": "通道 {channel} 温度"
+      },
+      "channel_power": {
+        "name": "通道 {channel} 电压"
+      }
+    },
+    "binary_sensor": {
+      "connectivity": {
+        "name": "在线状态"
+      },
+      "rf_connect": {
+        "name": "室外机链路"
+      },
+      "channel_alarm": {
+        "name": "通道 {channel} 报警"
+      }
+    },
+    "weather": {
+      "weather": {
+        "name": "天气"
+      }
+    }
+  }
+}
