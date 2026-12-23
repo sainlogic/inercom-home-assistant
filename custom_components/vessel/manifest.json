@@ -4,10 +4,10 @@
   "codeowners": ["@vessel-dev"],
   "config_flow": true,
   "dependencies": ["auth", "http"],
-  "documentation": "https://github.com/sainlogic/vessel-hacs",
+  "documentation": "https://github.com/sainlogic/inercom-home-assistant",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/sainlogic/vessel-hacs/issues",
+  "issue_tracker": "https://github.com/sainlogic/inercom-home-assistant/issues",
   "requirements": [],
   "version": "0.1.0"
 }
