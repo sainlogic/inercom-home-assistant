@@ -21,73 +21,73 @@
   },
   "entity": {
     "sensor": {
-      "temperatureIndoor": {
+      "temperature_indoor": {
         "name": "Indoor temperature"
       },
-      "temperatureIndoorDewPoint": {
+      "temperature_indoor_dew_point": {
         "name": "Indoor dew point"
       },
-      "temperatureOutdoor": {
+      "temperature_outdoor": {
         "name": "Outdoor temperature"
       },
-      "temperatureOutdoorAr": {
+      "temperature_outdoor_ar": {
         "name": "Outdoor apparent temperature"
       },
-      "temperatureOutdoorDewPoint": {
+      "temperature_outdoor_dew_point": {
         "name": "Outdoor dew point"
       },
-      "temperatureOutdoorFeelsLike": {
+      "temperature_outdoor_feels_like": {
         "name": "Outdoor feels-like temperature"
       },
-      "temperatureDewPoint": {
+      "temperature_dew_point": {
         "name": "Dew point"
       },
-      "weatherProbeTemperature": {
+      "weather_probe_temperature": {
         "name": "Weather probe temperature"
       },
-      "humidityIndoor": {
+      "humidity_indoor": {
         "name": "Indoor humidity"
       },
-      "humidityOutdoor": {
+      "humidity_outdoor": {
         "name": "Outdoor humidity"
       },
-      "weatherProbeHumidity": {
+      "weather_probe_humidity": {
         "name": "Weather probe humidity"
       },
-      "pressureAbsolute": {
+      "pressure_absolute": {
         "name": "Absolute pressure"
       },
-      "pressureRelative": {
+      "pressure_relative": {
         "name": "Relative pressure"
       },
-      "windAverage": {
+      "wind_average": {
         "name": "Wind speed"
       },
-      "windGust": {
+      "wind_gust": {
         "name": "Wind gust"
       },
-      "windDirect": {
+      "wind_direct": {
         "name": "Wind direction"
       },
-      "rainfallRate": {
+      "rainfall_rate": {
         "name": "Rainfall rate"
       },
-      "rainfall24h": {
+      "rainfall_24h": {
         "name": "Rainfall (24 h)"
       },
-      "rainfallWeek": {
+      "rainfall_week": {
         "name": "Rainfall (this week)"
       },
-      "rainfallMonth": {
+      "rainfall_month": {
         "name": "Rainfall (this month)"
       },
-      "rainfallYear": {
+      "rainfall_year": {
         "name": "Rainfall (this year)"
       },
-      "rainfallTotal": {
+      "rainfall_total": {
         "name": "Rainfall (total)"
       },
-      "uvIndex": {
+      "uv_index": {
         "name": "UV index"
       },
       "sunlight": {
@@ -99,13 +99,13 @@
       "vpd": {
         "name": "Vapor pressure deficit"
       },
-      "indoorPower": {
+      "indoor_power": {
         "name": "Indoor unit voltage"
       },
-      "outdoorPower": {
+      "outdoor_power": {
         "name": "Outdoor unit voltage"
       },
-      "weatherProbePower": {
+      "weather_probe_power": {
         "name": "Weather probe voltage"
       },
       "channel_temperature": {

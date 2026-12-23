@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from typing import Any
 
 from homeassistant.components.sensor import (
@@ -56,6 +57,12 @@ IGNORED_METRIC_KEYS = frozenset(
 )
 
 
+def _translation_key(metric_key: str) -> str:
+    """把 camelCase 指标名转成翻译 key（HA 要求 [a-z0-9-_]+ 的小写形式）。"""
+    snake = re.sub(r"(?<!^)(?=[A-Z])", "_", metric_key).lower()
+    return re.sub(r"(?<=[a-z])(?=\d)", "_", snake)
+
+
 def _metric_sensor(
     key: str,
     *,
@@ -65,10 +72,10 @@ def _metric_sensor(
     entity_category: EntityCategory | None = None,
     suggested_display_precision: int | None = None,
 ) -> SensorEntityDescription:
-    """构造一条指标实体描述；translation_key 与 key 同名（strings.json 中按此命名）。"""
+    """构造一条指标实体描述；key 保持云端字段名，translation_key 为其 snake_case 形式。"""
     return SensorEntityDescription(
         key=key,
-        translation_key=key,
+        translation_key=_translation_key(key),
         device_class=device_class,
         state_class=state_class,
         native_unit_of_measurement=native_unit_of_measurement,

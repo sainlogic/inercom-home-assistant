@@ -21,73 +21,73 @@
   },
   "entity": {
     "sensor": {
-      "temperatureIndoor": {
+      "temperature_indoor": {
         "name": "室内温度"
       },
-      "temperatureIndoorDewPoint": {
+      "temperature_indoor_dew_point": {
         "name": "室内露点温度"
       },
-      "temperatureOutdoor": {
+      "temperature_outdoor": {
         "name": "室外温度"
       },
-      "temperatureOutdoorAr": {
+      "temperature_outdoor_ar": {
         "name": "室外表观温度"
       },
-      "temperatureOutdoorDewPoint": {
+      "temperature_outdoor_dew_point": {
         "name": "室外露点温度"
       },
-      "temperatureOutdoorFeelsLike": {
+      "temperature_outdoor_feels_like": {
         "name": "室外体感温度"
       },
-      "temperatureDewPoint": {
+      "temperature_dew_point": {
         "name": "露点温度"
       },
-      "weatherProbeTemperature": {
+      "weather_probe_temperature": {
         "name": "气象探头温度"
       },
-      "humidityIndoor": {
+      "humidity_indoor": {
         "name": "室内湿度"
       },
-      "humidityOutdoor": {
+      "humidity_outdoor": {
         "name": "室外湿度"
       },
-      "weatherProbeHumidity": {
+      "weather_probe_humidity": {
         "name": "气象探头湿度"
       },
-      "pressureAbsolute": {
+      "pressure_absolute": {
         "name": "绝对气压"
       },
-      "pressureRelative": {
+      "pressure_relative": {
         "name": "相对气压"
       },
-      "windAverage": {
+      "wind_average": {
         "name": "平均风速"
       },
-      "windGust": {
+      "wind_gust": {
         "name": "阵风风速"
       },
-      "windDirect": {
+      "wind_direct": {
         "name": "风向"
       },
-      "rainfallRate": {
+      "rainfall_rate": {
         "name": "雨强"
       },
-      "rainfall24h": {
+      "rainfall_24h": {
         "name": "24 小时雨量"
       },
-      "rainfallWeek": {
+      "rainfall_week": {
         "name": "本周雨量"
       },
-      "rainfallMonth": {
+      "rainfall_month": {
         "name": "本月雨量"
       },
-      "rainfallYear": {
+      "rainfall_year": {
         "name": "本年雨量"
       },
-      "rainfallTotal": {
+      "rainfall_total": {
         "name": "累计雨量"
       },
-      "uvIndex": {
+      "uv_index": {
         "name": "紫外线指数"
       },
       "sunlight": {
@@ -99,13 +99,13 @@
       "vpd": {
         "name": "饱和水汽压差"
       },
-      "indoorPower": {
+      "indoor_power": {
         "name": "室内机电压"
       },
-      "outdoorPower": {
+      "outdoor_power": {
         "name": "室外机电压"
       },
-      "weatherProbePower": {
+      "weather_probe_power": {
         "name": "气象探头电压"
       },
       "channel_temperature": {

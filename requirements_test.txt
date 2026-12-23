@@ -1,2 +1,3 @@
 # Home Assistant 测试框架（自带 pytest / pytest-asyncio / pytest-aiohttp 等依赖）
-pytest-homeassistant-custom-component
+# 固定版本：0.13.375 对应 homeassistant==2026.10.4（需 Python 3.14），与 hacs.json 的最低 HA 版本一致
+pytest-homeassistant-custom-component==0.13.375
