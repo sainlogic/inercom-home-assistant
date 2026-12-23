@@ -12,17 +12,10 @@ MANUFACTURER = "Sainlogic/Infisync"
 DEFAULT_SCAN_INTERVAL = timedelta(minutes=5)
 
 # ===== 服务端地址 =====
-# 本地联调：指向本机启动的 vessel-oauth2（19098）与 vessel-audio（19099），
-# 端口取自两者 application-local.yml；正式发版前请替换为生产域名。
-#   - OAUTH2_AUTHORIZE_URL 由用户浏览器打开，写 localhost 即可；
-#   - OAUTH2_TOKEN_URL / API_BASE_URL 由 HA 服务端（Python 进程）请求：
-#     HA 跑在 Docker（compose）里时，容器内的 localhost 是容器自己，必须用 host.docker.internal
-#     访问宿主机（Docker Desktop 自带解析；Linux 引擎需给容器加 extra_hosts: host.docker.internal:host-gateway）；
-#     HA 直接跑在宿主机时，这三项统一写 localhost 即可。
-OAUTH2_AUTHORIZE_URL = "http://localhost:19098/oauth2/authorize"
-OAUTH2_TOKEN_URL = "http://host.docker.internal:19098/oauth2/token"
-OAUTH2_REVOKE_URL = "http://host.docker.internal:19098/oauth2/revoke"
-API_BASE_URL = "http://host.docker.internal:19099"
+OAUTH2_AUTHORIZE_URL = "https://oauth2-test.inercom.io/oauth2/authorize"
+OAUTH2_TOKEN_URL = "https://oauth2-test.inercom.io/oauth2/token"
+OAUTH2_REVOKE_URL = "https://oauth2-test.inercom.io/oauth2/revoke"
+API_BASE_URL = "https://audio-test.inercom.io"
 SNAPSHOT_PATH = "/audio/ha/snapshot"
 
 # OAuth2 客户端凭据：须与 vessel-oauth2 中 homeassistant client 配置一致。
