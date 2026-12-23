@@ -1,3 +1,6 @@
 # Home Assistant 测试框架（自带 pytest / pytest-asyncio / pytest-aiohttp 等依赖）
 # 固定版本：0.13.375 对应 homeassistant==2026.10.4（需 Python 3.14），与 hacs.json 的最低 HA 版本一致
 pytest-homeassistant-custom-component==0.13.375
+# 0.13.375 的 mock_bluetooth_adapters 仍会 patch habluetooth.util.recover_adapter，
+# 该函数在 habluetooth 10.x 已被移除；固定到兼容版本避免 fixture 报 AttributeError
+habluetooth==7.2.1
