@@ -6,7 +6,7 @@ from datetime import timedelta
 
 DOMAIN = "vessel"
 DEFAULT_NAME = "Inercom"
-MANUFACTURER = "Inercom"
+MANUFACTURER = "Sainlogic/Infisync"
 
 # 云端轮询间隔：HA 集成质量规范要求云端轮询不小于 5 分钟
 DEFAULT_SCAN_INTERVAL = timedelta(minutes=5)

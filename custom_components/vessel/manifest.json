@@ -4,10 +4,10 @@
   "codeowners": ["@vessel-dev"],
   "config_flow": true,
   "dependencies": ["auth", "http"],
-  "documentation": "https://gitee.com/vessel/vessel-hacs",
+  "documentation": "https://github.com/sainlogic/vessel-hacs",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://gitee.com/vessel/vessel-hacs/issues",
+  "issue_tracker": "https://github.com/sainlogic/vessel-hacs/issues",
   "requirements": [],
   "version": "0.1.0"
 }

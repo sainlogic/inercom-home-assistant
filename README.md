@@ -15,8 +15,8 @@ Custom Home Assistant integration for **Vessel** weather stations and fridge tem
 ### HACS (custom repository)
 
 1. In Home Assistant open **HACS → Integrations → ⋮ → Custom repositories**.
-2. Add `https://gitee.com/vessel/vessel-hacs` (or the GitHub repository once published) with category **Integration**.
-3. Search for **Vessel**, install it and restart Home Assistant.
+2. Add `https://github.com/sainlogic/vessel-hacs` with category **Integration**.
+3. Search for **Inercom**, install it and restart Home Assistant.
 
 ### Manual
 
