@@ -172,7 +172,7 @@ def _to_ms(value: float, unit: str | None) -> float:
 
 
 async def test_setup_creates_entities(hass: HomeAssistant, aioclient_mock) -> None:
-    """加载后按快照创建传感器、二进制传感器与天气实体。"""
+    """加载后仅创建传感器与二进制传感器，保留所有独立测量值。"""
     entry = await _setup_entry(
         hass, aioclient_mock, [WEATHER_DEVICE, FRIDGE_DEVICE, OFFLINE_DEVICE]
     )
@@ -205,26 +205,23 @@ async def test_setup_creates_entities(hass: HomeAssistant, aioclient_mock) -> No
     assert _state(hass, "binary_sensor", "WEQ-001_connectivity") == "on"
     assert _state(hass, "binary_sensor", "WEQ-001_rf_connect") == "on"
 
-    # ---- 天气实体：实况取自室外传感器组 ----
-    weather_id = _entity_id(hass, "weather", "WEQ-001_weather")
-    assert weather_id is not None
-    weather = hass.states.get(weather_id)
-    assert weather is not None
-    assert weather.state == "unknown"  # 快照暂无 condition 字段
-    assert weather.attributes["temperature"] == 12.3
-    assert weather.attributes["apparent_temperature"] == 10.1
-    assert weather.attributes["dew_point"] == 8.2
-    assert weather.attributes["humidity"] == 76
-    assert _to_hpa(
-        weather.attributes["pressure"], weather.attributes.get("pressure_unit")
-    ) == pytest.approx(1013.2075, abs=0.05)
-    wind_unit = weather.attributes.get("wind_speed_unit")
-    assert _to_ms(weather.attributes["wind_speed"], wind_unit) == pytest.approx(3.4, abs=0.01)
-    assert _to_ms(weather.attributes["wind_gust_speed"], wind_unit) == pytest.approx(
-        6.1, abs=0.01
-    )
-    assert weather.attributes["wind_bearing"] == 180
-    assert weather.attributes["uv_index"] == 3
+    # ---- 不创建缺少天气状况的汇总实体，各项读数仍有独立传感器 ----
+    assert _entity_id(hass, "weather", "WEQ-001_weather") is None
+    for metric, expected in {
+        "temperatureOutdoorFeelsLike": 10.1,
+        "temperatureOutdoorDewPoint": 8.2,
+        "windDirect": 180,
+        "uvIndex": 3,
+        "sunlight": 15000,
+    }.items():
+        assert float(_state(hass, "sensor", f"WEQ-001_metric_{metric}")) == expected
+    gust_id = _entity_id(hass, "sensor", "WEQ-001_metric_windGust")
+    assert gust_id is not None
+    gust = hass.states.get(gust_id)
+    assert gust is not None
+    assert _to_ms(
+        float(gust.state), gust.attributes.get("unit_of_measurement")
+    ) == pytest.approx(6.1, abs=0.01)
 
     # ---- 冰箱：通道传感器、告警、掉线通道不可用 ----
     assert _state(hass, "sensor", "FRG-001_channel_1_temperature") == "-18.2"
@@ -241,7 +238,7 @@ async def test_setup_creates_entities(hass: HomeAssistant, aioclient_mock) -> No
 
     # ---- 离线设备：仅在线状态实体可用且为「断开」，其余不可用 ----
     assert _state(hass, "binary_sensor", "WEQ-002_connectivity") == "off"
-    assert _state(hass, "weather", "WEQ-002_weather") == "unavailable"
+    assert _entity_id(hass, "weather", "WEQ-002_weather") is None
     assert _entity_id(hass, "sensor", "WEQ-002_metric_temperatureOutdoor") is None
 
 
@@ -258,6 +255,47 @@ async def test_new_metric_added_dynamically(hass: HomeAssistant, aioclient_mock)
     await hass.async_block_till_done()
 
     assert _state(hass, "sensor", "WEQ-001_metric_rainfallMonth") == "66.6"
+
+
+async def test_new_device_creates_only_sensor_entities(
+    hass: HomeAssistant, aioclient_mock
+) -> None:
+    """后续轮询发现新气象设备时，创建其传感器而不创建天气实体。"""
+    entry = await _setup_entry(hass, aioclient_mock, [WEATHER_DEVICE])
+    original_id = _entity_id(hass, "sensor", "WEQ-001_metric_temperatureOutdoor")
+    new_device = {**WEATHER_DEVICE, "equCode": "WEQ-003", "equName": "Balcony"}
+    aioclient_mock.clear_requests()
+    _mock_snapshot(aioclient_mock, [WEATHER_DEVICE, new_device])
+
+    await entry.runtime_data.async_refresh()
+    await hass.async_block_till_done()
+
+    assert _state(hass, "sensor", "WEQ-003_metric_temperatureOutdoor") == "12.3"
+    assert _state(hass, "binary_sensor", "WEQ-003_connectivity") == "on"
+    assert _state(hass, "binary_sensor", "WEQ-003_rf_connect") == "on"
+    assert _entity_id(hass, "weather", "WEQ-003_weather") is None
+    assert _entity_id(hass, "sensor", "WEQ-001_metric_temperatureOutdoor") == original_id
+
+
+async def test_reload_preserves_sensor_ids(hass: HomeAssistant, aioclient_mock) -> None:
+    """重载后独立传感器 ID 稳定，且不恢复天气实体。"""
+    entry = await _setup_entry(hass, aioclient_mock, [WEATHER_DEVICE])
+    registry = er.async_get(hass)
+    original_ids = {
+        entity.unique_id: entity.entity_id
+        for entity in er.async_entries_for_config_entry(registry, entry.entry_id)
+    }
+    assert original_ids
+
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert {
+        entity.unique_id: entity.entity_id
+        for entity in er.async_entries_for_config_entry(registry, entry.entry_id)
+    } == original_ids
+    assert _state(hass, "sensor", "WEQ-001_metric_temperatureOutdoor") == "12.3"
+    assert _entity_id(hass, "weather", "WEQ-001_weather") is None
 
 
 async def test_unload_entry(hass: HomeAssistant, aioclient_mock) -> None:
