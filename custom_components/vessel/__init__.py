@@ -26,7 +26,8 @@ from .const import (
 )
 from .coordinator import VesselConfigEntry, VesselDataUpdateCoordinator
 
-PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.WEATHER]
+# 云端提供传感器读数，没有晴雨等天气状况，不加载天气汇总实体。
+PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR]
 
 _LOGGER = logging.getLogger(__name__)
 
