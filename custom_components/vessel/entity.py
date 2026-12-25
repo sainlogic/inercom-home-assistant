@@ -45,7 +45,7 @@ class VesselEntity(CoordinatorEntity[VesselDataUpdateCoordinator]):
 
     @property
     def device_info(self) -> DeviceInfo:
-        """设备注册信息；名称/型号随快照更新。"""
+        """实体首次注册所需信息；后续设备名称由协调器显式同步到注册表。"""
         device = self._device or {}
         model = device.get("model") or MANUFACTURER
         return DeviceInfo(

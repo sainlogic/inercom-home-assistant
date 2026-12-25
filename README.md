@@ -9,6 +9,7 @@ Custom Home Assistant integration for **Inercom** (Vessel) weather stations and 
 - **Fridge sensors** — per-channel temperature and probe voltage sensors, channel alarm and connectivity binary sensors.
 - **Forward compatible** — cloud fields that do not yet have a dedicated entity are exposed as raw numeric sensors (named after the cloud field), so new measurements appear without updating the integration.
 - **Cloud polling** every 5 minutes.
+- **Device name updates** — names changed in the Inercom app are synchronized on the next successful poll. Names customized in Home Assistant are preserved, and existing device/entity IDs stay unchanged.
 
 ## Installation
 
