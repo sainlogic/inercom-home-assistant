@@ -125,11 +125,6 @@
       "channel_alarm": {
         "name": "Channel {channel} alarm"
       }
-    },
-    "weather": {
-      "weather": {
-        "name": "Weather"
-      }
     }
   }
 }

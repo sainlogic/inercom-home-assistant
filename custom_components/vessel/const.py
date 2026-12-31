@@ -12,10 +12,10 @@ MANUFACTURER = "Sainlogic/Infisync"
 DEFAULT_SCAN_INTERVAL = timedelta(minutes=5)
 
 # ===== 服务端地址 =====
-OAUTH2_AUTHORIZE_URL = "https://oauth2-test.inercom.io/oauth2/authorize"
-OAUTH2_TOKEN_URL = "https://oauth2-test.inercom.io/oauth2/token"
-OAUTH2_REVOKE_URL = "https://oauth2-test.inercom.io/oauth2/revoke"
-API_BASE_URL = "https://audio-test.inercom.io"
+OAUTH2_AUTHORIZE_URL = "https://oauth2.inercom.io/oauth2/authorize"
+OAUTH2_TOKEN_URL = "https://oauth2.inercom.io/oauth2/token"
+OAUTH2_REVOKE_URL = "https://oauth2.inercom.io/oauth2/revoke"
+API_BASE_URL = "https://audio.inercom.io"
 SNAPSHOT_PATH = "/audio/ha/snapshot"
 
 # OAuth2 客户端凭据：须与 vessel-oauth2 中 homeassistant client 配置一致。

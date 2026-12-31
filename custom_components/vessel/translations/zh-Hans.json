@@ -125,11 +125,6 @@
       "channel_alarm": {
         "name": "通道 {channel} 报警"
       }
-    },
-    "weather": {
-      "weather": {
-        "name": "天气"
-      }
     }
   }
 }

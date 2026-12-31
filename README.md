@@ -5,7 +5,7 @@ Custom Home Assistant integration for **Inercom** (Vessel) weather stations and 
 ## Features
 
 - **OAuth2 account linking** — sign in with your Vessel account in the Home Assistant UI; all devices bound to the account are discovered automatically.
-- **Weather station** — a `weather` entity (outdoor temperature, feels-like, dew point, humidity, pressure, wind speed/gust/direction, UV index) plus individual sensor entities for every indoor/outdoor/probe metric and rain gauge reading.
+- **Weather station** — individual sensors for indoor, outdoor and probe readings, including temperature, humidity, pressure, wind, rainfall and UV index.
 - **Fridge sensors** — per-channel temperature and probe voltage sensors, channel alarm and connectivity binary sensors.
 - **Forward compatible** — cloud fields that do not yet have a dedicated entity are exposed as raw numeric sensors (named after the cloud field), so new measurements appear without updating the integration.
 - **Cloud polling** every 5 minutes.
@@ -48,7 +48,6 @@ Entity names are translated (English, Simplified Chinese) and prefixed by the de
 
 | Platform | Entity | Notes |
 | --- | --- | --- |
-| `weather` | Weather | Current conditions from the outdoor sensor group. Forecasts are not supported. |
 | `sensor` | Indoor / outdoor / probe temperature, dew point, apparent temperature, feels-like | °C (converted automatically for display) |
 | `sensor` | Indoor / outdoor / probe humidity | % |
 | `sensor` | Absolute / relative pressure | inHg |
